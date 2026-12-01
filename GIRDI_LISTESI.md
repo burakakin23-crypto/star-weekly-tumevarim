@@ -15,7 +15,7 @@ Kasım 2026 Planned zincirine giren bütün dosyaların listesi. Tanıtım sıra
 | A5 | `PETKİM&STAR Gas Power Prices_10_2` | Model | 🔍 Tur 2 | – |
 | A6 | `3_Stoklar_2026` – Ekim sonu (10.2026) | Model (açılış stoğu) | ⏳ | – |
 | A7 | `3_Stoklar_2026` – Eylül sonu (09.2026) | Model (açılış stoğu, iki satır) | 🔍 Tur 2 | – |
-| A8 | `Daily Prices and Ratios_06112026` | Crack Margin Effect (güncel crack), Inventory Effect (Brent) | ⏳ | – |
+| A8 | `Daily Prices and Ratios_06112026` | Crack Margin Effect (güncel crack), Inventory Effect (Brent) | 🔍 | – |
 | A9 | `Coupon Sales 2026_rev7` | Model | ⏳ | – |
 | A10 | `Üretime Giden Kimyasallar_2026B` | Model | ⏳ | – |
 | A11 | `STAR 2026 Utility` | Model | ⏳ | – |
@@ -26,7 +26,7 @@ Kasım 2026 Planned zincirine giren bütün dosyaların listesi. Tanıtım sıra
 | A16 | `9 3 Upside Downside Effects 2026` | Results | ⏳ | – |
 | A17 | `TFS_Rolling Forecast_9+3_2026` | Results (diğer gelir/gider) | ⏳ | – |
 | A18 | `STAR Ticari Ürün_2026 9 3` | Results (Revenue Breakdown) | ⏳ | – |
-| A19 | `STAR Open Trades_<ggaayy>` | Hedge Plan (tarihli işlem sayfalarının olası kaynağı; teyit edilmedi). Model bağlantılarında görünmüyor; `star-weekly` bildirdi | ⏳ | – |
+| A19 | `STAR Open Trades_<ggaayy>` | Hedge Plan'ın güncel tarihli işlem sayfasının birebir kopyası (doğrulandı); hedge crack, hedge miktarı ve işlem MTM'lerinin kaynağı. Model bağlantılarında görünmüyor | 🔍 | – |
 
 ## B. Model ve Results'tan türeyen hesap dosyaları
 

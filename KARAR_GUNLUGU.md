@@ -37,6 +37,7 @@ Yürürlükteki kurallar ve açık konular. Eski kural silinmez; değiştiğinde
 - Girdiler turlar halinde toplu tanıtılır; her turun soruları bir panelde toplanır ve bir sonraki toplantıda STAR ekibiyle cevaplanır.
 - Tur 1 paneli (LP model, Hedge Plan; 35 soru): https://claude.ai/artifact/7xovmnq3pPtxe7dxbB8Wm5
 - Tur 2 sırası: Budget Calc → Crack Margin Effect → Gas Power Prices → 3_Stoklar → Inventory Effect.
+- Hedge Plan oturumu paneli: https://claude.ai/artifact/SRFH7bvsj9C1Zi67CSHXGe (ilk hali 24 soru; 01.12.2026 oturumundan sonra kapananlar çıkarıldı, yeni sorular eklendi).
 
 ### Kapsam (20.11.2026)
 - Şu an Planned (0+30) girdileri tanıtılıyor.
@@ -143,6 +144,20 @@ Karar veren: Akın. Kaynak: kullanıcının paylaştığı `Management meeting t
 - **Slayt 2 makro göstergeleri:** Hepsi hedefe girer: Brent, USD/TL, EUR/TL, EUR/USD, ABD TÜFE ve TL TÜFE (sunumda Economic Assumptions dosyasından okunuyor).
 - **Yapı (bilgi):** Sunumun finans slaytları (1–9) sunum Excel'inden makroyla doldurulur (`HaritaOlustur`, `SunumaAktar`); Excel'deki tanımlı adlar sunumdaki şekil adlarıyla aynıdır (ör. `S03_T1`). 26.11.2026'da Excel'in kayıtlı değerleri sunumla karşılaştırıldı; farklar yalnız yuvarlama.
 
+### Hedge Plan oturumu (01.12.2026)
+STAR ekibiyle (A. Pınar, H. Aközek, B. Kahvecioğlu). Kaynak: toplantının Copilot notu (birebir döküm değil; yalnız açıkça söylenenler karar sayıldı) ve Kasım 2026 Planned dosyalarının yeniden incelenmesi. Soru kimlikleri Hedge Plan oturumu panelindendir. Kart bilgileri `dosyalar/Hedge_Plan.md`'ye işlendi.
+- **Üç hedge türü:** Crude inventory hedge, product inventory hedge ve crack hedge. Crude ve product inventory hedge'te Ticari Risk'in verdiği etki olduğu gibi alınır, yeniden hesaplanmaz. Crack hedge (ULSD ve Jet) ayrıca hesaplanır.
+- **İşlem seçimi (H10):** Sell (kapanış) ayı çalışılan aya eşit olan işlemler alınır; sabit satır numarası kullanılmaz.
+- **Hedge verisinin kaynağı (H1, H3):** Ticaret'ten gelen en güncel hedge verisi (Open Trades) esastır; klasörde yalnız güncel sürüm görünür bırakılır. Hedge crack ve hedge miktarı bu verideki ilgili çeyrek satırından alınır.
+- **Hedge'li miktar (H2, H4):** Çeyreklik miktar 3'e bölünür; kanallara toplam satıştaki paylarıyla dağıtılır (Export dahil); dağıtılan toplam aylık hedge miktarına eşit olmalıdır. Toplam satış miktarı LP'den gelir.
+- **Fiyat (H7):** Hedgesiz fiyat LP fiyatıdır. Hedge'li fiyat = LP fiyatı + (hedge crack − forecast crack) farkının ton karşılığı. Modele kanal başına miktar ağırlıklı tek fiyat gider.
+- **Baz eşitleme ve dönüşüm faktörü (H8):** Forecast crack FOB, hedge CIF bazındadır; forecast crack'e CIF-FOB farkı eklenir. CIF-FOB farkı ve dönüşüm faktörü Hedge Plan'ın bağlı olduğu Budget Calc'tan alınmaya devam eder; LP'den alınmaz.
+- **Crack revize edilirse (H6; Tur 1 A3b'yi kapatır):** Yönetim yorumu ya da Daily Prices ile crack değişirse Crack Margin Effect ve Hedge Plan'daki forecast crack birlikte güncellenir; hedge yeniden hesaplanır. Hedge fiyatına güncel crack girdiği sürece etki iki kez sayılmaz (crack etkisi toplam miktara, hedge düzeltmesi hedge'li miktara uygulanır).
+- **Crack hedge etkisinin gösterimi:** Crack hedge etkisi fiyatın içindedir, Financial Results'a ayrıca eklenmez; ama toplam hedge etkisi özette ve dashboard'da crack hedge ve stok hedge'i ayrı ayrı gösterilir.
+- **Stok hedge'lerinin yeri:** Product inventory hedge gelire, crude inventory hedge COGS'a gider (Tur 1 B5 ile aynı; toplantıda yeniden teyit edildi).
+- **Mevcut kuralla kapananlar:** Hacmi ve LP fiyatı olmayan kanal hesaplanmaz; hacim gelip fiyat gelmezse hata (H9; "Girdi kontrol kuralları"). Open Trades'teki başlıksız tablolar ile gizli hedge sayfalarındaki türler (VGO, crude, fuel oil roll) çalışılan aya düşen işlem taşımıyor; düşerse yeni kalem kuralıyla önce sorulur (H11, H12). Summary'deki "Ticari Risk'ten gelen hesaplama" tablosu bırakılan mutabakatın kalıntısıdır, çıktıya girmez (H13).
+- **Dosyadan doğrulananlar:** Hedge Plan'ın çalışılan ay sütununu besleyen girdiler tam: Open Trades, LP, Budget Calc, Crack Margin Effect (o da Daily Prices'tan) ve satış hacmi (H15). Financial Results güncel Hedge Plan'la tutarlı; bize verilen Planned model dosyası ise daha eski bir kayıt (bkz. Açık konular).
+
 ## Açık konular
 
 - **Birleşme (20.11.2026):** Bu kol `star-weekly` ile birleşecek; biçimi o gün kararlaştırılır.
@@ -158,9 +173,11 @@ Karar veren: Akın. Kaynak: kullanıcının paylaştığı `Management meeting t
 - **Açılış stoğunda Eylül sonu satırları (20.11.2026):** Planned model açılış stoğunu ağırlıkla Ekim sonu `3_Stoklar` dosyasından alıyor, iki satırı Eylül sonu dosyasından okuyor (`GIRDI_LISTESI.md` A6–A7). Satırlar ve hücreler stok kartı yazılırken çıkarılır, STAR'a sorulur ve `star-weekly`'ye iletilir.
 - **Tur 1 panelinde açık kalanlar (23.11.2026):** Birimler (B1), negatif ara ürünün fiyatı (C2), forecast crack'in kaynağı (A3) ve Hedge Plan soruları (E1–E11). Panelin 2. oturumunda STAR ekibiyle.
   - yerine geçer: 25.11.2026 – 2. oturumdan sonra açık kalanlar: negatif ara ürünün fiyatı (C2, üç alt soru; LP kartı) ve forecast crack'in kaynağı (A3b; Hedge Plan kartı).
+  - yerine geçer: 01.12.2026 – A3b kapandı (bkz. "Hedge Plan oturumu"); açık kalan yalnız negatif ara ürünün fiyatı (C2).
 - **Ara dönem örneği (23.11.2026):** Kullanıcı September 11+19 dosyasını gönderecek (Product Prices sayfası). Ara dönemde fiyat, crack ve Brent ağırlıklandırması onunla doğrulanır (haftalık girdi kartı).
 - **Manuel etkilerin verisi (25.11.2026, E11):** Financial Results'a elle eklenen etkilerin (ör. Upside/Downside Excel'i) bu kola hangi biçimde verileceği konuşulacak. Kullanıcı, Upside/Downside'ın modele eklenmesinin değerlendirilmesini istedi; değerlendirme sunulacak.
 - **Hedge Plan çıktısının biçimi (25.11.2026, E9):** Summary dahil ne gösterileceği, önceki versiyonla kıyasın yeri; `star-weekly`'deki hedge plan sayfasıyla birlikte karar verilecek.
+  - 01.12.2026 ek: toplam hedge etkisinin crack ve stok hedge'i olarak ayrı gösterileceği kararlaştırıldı; hangi ayların gösterileceği (H14) ve LP fiyatlı ile güncel crack'li sonucun yan yana verilip verilmeyeceği açık.
 - **`star-weekly` ile eşleme (23.11.2026):** Tur 1 cevaplarından üçü diğer kolu da ilgilendiriyor: çıktı biçimi (C5), 0+30 ile Planned'ın ayrı versiyonlar olması (A4; "Amaç ve yön" bölümlerindeki "Planned (0+30)" ifadeleri ortak kayıtta düzeltilecek) ve hedge tutarlarının Results'taki yeri (B5). `star-karar-isleme` adım 4 ile iletilecek.
   - 25.11.2026 ek: Hedge Plan'ın çıktı olması (E4), çıktıda iki katman (E11) ve Hedge Plan çıktısının biçimi (E9) de iletilecek.
   - 26.11.2026 ek: Nihai çıktının yönetim sunumunun STAR bölümü olması ve dashboard'un bu verileri göstermesi de iletilecek (bkz. "Nihai çıktı: yönetim sunumu").
@@ -172,6 +189,13 @@ Karar veren: Akın. Kaynak: kullanıcının paylaştığı `Management meeting t
   - Slayt 2 yıl sonu STAR katkısı (`S02 RPBU EBITDA`!C27) 9+3 Results ile Planned v2 Results'ın karışımından hesaplanıyor.
   - S05 slaytı sunumdan çıkmış: `S05_*` tanımlı adları #REF!; slayt 4'teki not hâlâ "landing diferansiyelleri sonraki sayfadan" diyor. Ayrıca `S01_H1` ve `S0x_SUB` adları #REF!.
   - Birim: slayt 3 Net refinery margin kartının Excel etiketi "[USD]", sunumda USD/bbl.
+- **Hedge Plan oturumundan açık kalanlar (01.12.2026):** Panelde: kayıt çelişkileri (K1, K3–K6), forecast crack'in varsayılan yöntemi (H5), çıktının ayları (H14), negatif ara ürün (C2a–c) ve yeni sorular (aşağıdakiler).
+- **Planned model dosyasının kaydı (01.12.2026):** Financial Results'ın modelden okuduğu ULSD/Jet fiyatları ve gelir güncel Hedge Plan'la tutarlı; bize verilen Planned model dosyasında ise aynı hücreler eski crack'li haliyle kayıtlı. Karşılaştırmanın hangi dosyaya göre yapılacağı ve modelin son kaydının istenip istenmeyeceği sorulacak (E5 kararını etkiler).
+- **Operational Availability ve hedge miktarı (01.12.2026):** Hedge dosyası hedge'li miktarı plan hacmine dağıtıyor; model satış hacmini Operational Availability katsayısıyla düşürüp ağırlıklı fiyatı bu hacme uyguluyor. Modelde hedge'li miktar katsayı kadar eksik kalıyor; crack hedge etkisi hedge dosyasındaki toplamdan o oranda küçük. Toplantıda konuşulan fark bununla açıklanıyor. H. Aközek ayrıca test edecek; hangisinin doğru olduğu sorulacak.
+- **Crack revizyonunun girdisi (01.12.2026):** Yönetim yorumu geldiğinde yeni crack'in hangi biçimde verileceği (ürün bazında değer, güncellenmiş Crack Margin Effect ya da Daily Prices'tan hesap) sorulacak.
+- **Summary'deki roll notu (01.12.2026):** Hedge Plan Summary'sinde "roll işlemleri çift sayım olmaması için alınmayabilir; Brent fiyatlarında bu etki zaten olabilir" anlamında bir not duruyor. Geçerli olup olmadığı sorulacak ("Birleşmede aktarılacaklar"daki hedge roll çift sayımı sorusuyla aynı konu).
+- **İki dashboard (01.12.2026):** Ekip için ayrıntılı, yönetim için özet iki ayrı dashboard önerildi; içerik sonra belirlenecek.
+- **Stok hesaplaması (01.12.2026):** Hedge kadar ayrıntılı ele alınacak sonraki oturum konusu.
 - **Birleşmede aktarılacaklar (20.11.2026):** Yöntem/model/forecast mantığına ait olup bu kola ait olmayan bilgiler burada listelenir.
   - *Kaynak: Akın-Weekly Star devir paketi (20.11.2026; kayıtların son hali 11.11.2026). Ayrıntı pakette; buraya yalnız başlık yazıldı.*
   - **Engine hedefi:** Nihai hedefte yalnız girdiler verilir; ana model (.xlsb) ve Financial Results verilmez, aynı sonuç bağımsız engine ile üretilir. Öğrenme aşamasında model ve Results yalnız doğrulama referansıdır (eski K16; eski K05 "model gerçeğin kaynağı"nın yerine geçmiş). Production girdi paketinde modelin olup olmayacağı (D-02) cevapsız.
@@ -194,3 +218,6 @@ Karar veren: Akın. Kaynak: kullanıcının paylaştığı `Management meeting t
   - **Yeni kalem ekleme yöntemi (23.11.2026):** Modelde karşılığı olmayan kalem Master Data sayfasına eklenip ilgili sayfaya (ör. M_I) akıtılır.
   - **Hedge Summary çıktı olarak (23.11.2026):** Hedge Plan'ın Summary sayfası çıktı olarak verilir.
   - **Yönetim sunumu hücre eşlemesi (26.11.2026):** Sunum Excel'inin STAR sayfalarının (`S03`, `S04`, `S06` ve `S02`'deki STAR satırları) hangi dış dosyanın hangi hücresinden beslendiği ve makronun şekil ↔ aralık haritası (Harita sayfası). Ayrıntı sunum Excel'inde.
+  - **Crack revizyonu ve hedge (01.12.2026):** Crack varsayımı değişince crack etkisi ile hedge hesabı birlikte yeniden çalışır; LP fiyatlı ve Daily Price'lı sonuç yan yana üretilebilir (B. Kahvecioğlu: motor ikisini de hesaplıyor).
+  - **Fark analizinde sıra (01.12.2026):** Motor ile mevcut model arasında fark çıkarsa önce girdi sürümü, açılış stoğu ve tarih farkına bakılır (toplantıda anlatılan örnekte fark açılış stoğundan çıktı).
+  - **Operational Availability ve hedge miktarı (01.12.2026):** bkz. Açık konular; sonuç motoru da ilgilendirir.
