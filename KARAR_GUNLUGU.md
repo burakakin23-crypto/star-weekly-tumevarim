@@ -177,6 +177,12 @@ Karar veren: Burak. Tasarımın "nasıl"ı `skills/star-dashboard-tasarimi/SKILL
 - **Renk yönü:** Sunumdaki kural kullanılır: renk EBITDA'ya etkiye göre verilir. Gelir ve marjda artış yeşil, azalış kırmızı; gider ve maliyette artış kırmızı, azalış yeşil; değişim yoksa gri.
 - **Karşılaştırma:** Haftalık EBITDA bütçeyle ve önceki haftayla karşılaştırılır; aylık (n+m) forecast'le karşılaştırılmaz. Kullanıcı karşılaştırma için önceki haftanın modelini, Results'ını ve sunumunu verecek.
 
+### Çalışma sınırı (03.12.2026)
+Karar veren: Akın.
+- **Yalnız tümevarım reposu:** Bu projede yalnız tümevarım reposu kullanılır; koşu, sonuç ya da dashboard için `star-weekly` motoru çalıştırılmaz.
+- **Önce uyarı:** Tanıtılmış girdilerle bir sonuca ulaşılamıyorsa Claude hesaplamadan önce uyarır: hangi parça tanıtılmış girdiden, hangisi geçici varsayımdan geliyor, hangisi eksik. Ajan ve koşu kodu henüz kurulmadı; yapı tam olmayabilir.
+- **Dashboard'un aktarımı:** Bu projede kurulan dashboard diğer projeye aktarılacak; biçimi birleşmede kararlaştırılır (bkz. "Birleşmede aktarılacaklar").
+
 ## Açık konular
 
 - **Birleşme (20.11.2026):** Bu kol `star-weekly` ile birleşecek; biçimi o gün kararlaştırılır.
@@ -244,3 +250,4 @@ Karar veren: Burak. Tasarımın "nasıl"ı `skills/star-dashboard-tasarimi/SKILL
   - **Crack revizyonu ve hedge (01.12.2026):** Crack varsayımı değişince crack etkisi ile hedge hesabı birlikte yeniden çalışır; LP fiyatlı ve Daily Price'lı sonuç yan yana üretilebilir (B. Kahvecioğlu: motor ikisini de hesaplıyor).
   - **Fark analizinde sıra (01.12.2026):** Motor ile mevcut model arasında fark çıkarsa önce girdi sürümü, açılış stoğu ve tarih farkına bakılır (toplantıda anlatılan örnekte fark açılış stoğundan çıktı).
   - **Operational Availability ve hedge miktarı (01.12.2026):** bkz. Açık konular; sonuç motoru da ilgilendirir.
+  - **Dashboard (03.12.2026):** Bu kolda kurulan dashboard (yönetim ve ekip ekranları; tasarım kuralları `skills/star-dashboard-tasarimi/SKILL.md`) diğer projeye aktarılacak.
