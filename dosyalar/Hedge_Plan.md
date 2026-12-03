@@ -33,6 +33,7 @@
 - Kural: Summary'deki "Crude Roll + Inventory Hedge" tutarı COGS'a, "Product Inventory Hedge" tutarı gelire eklenir. Kasım 2026 Planned Financial Results bunun tersini yapıyor (crude roll gelire, product hedge COGS'a); bu fark bulgu olarak tutulur ve sonraki ay gözlemlenir. Crack hedge etkisi ayrıca eklenmez, fiyatın içindedir.
 - **Üç hedge türü (01.12.2026):** Crude inventory hedge ve product inventory hedge'te Ticari Risk'in verdiği etki olduğu gibi alınır, yeniden hesaplanmaz. Crack hedge (ULSD ve Jet) ayrıca hesaplanır.
 - **İşlem seçimi:** Sell (kapanış) ayı çalışılan aya eşit olan işlemler alınır; sabit satır numarası kullanılmaz (dosya büyüdükçe satırlar kayar).
+  - Seçimi yalnız sell ayağının ayı belirler: sell ayağı çalışılan aya düşmeyen işlem alınmaz, buy ayağı çalışılan aya düşse bile. Çift bütün olarak alınır ya da dışarıda kalır; dışarıda kalan çift sell ayağının ayı çalışılırken alınır (KARAR_GUNLUGU "Hedge Plan oturumu" – H10, 03.12.2026 düzeltme).
 - **Crack hedge hesabı (01.12.2026):**
   - Forecast crack FOB, hedge CIF bazındadır; forecast crack'e CIF-FOB farkı eklenerek aynı baza getirilir.
   - Hedge crack ve hedge miktarı Open Trades'teki ilgili çeyrek satırından alınır; çeyreklik miktar 3'e bölünür.
