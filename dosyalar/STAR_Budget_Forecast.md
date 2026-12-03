@@ -61,6 +61,7 @@
 - **Negatif ara ürünün fiyatı (STAR, Tur 1 C2):** − gelen ara ürün (VGO, VR, HSGO) import satırına pozitif hacim olarak işlenir; fiyatı import fiyat satırına girer. Üç alt soru:
   1. Fiyat ithal fiyatı mı (Crude & Import Prices, Imports bölümü), ara ürünün kendi fiyatı mı (Product Prices, ara ürün bölümü)? Eski projede "ithal fiyatı" onaylanmıştı; Kasım Planned'da eksi ara ürün yok, doğrulanamadı.
   2. LP'nin Imports bölümünde VR satırı ve fiyatı yok; VR eksi gelirse hangi fiyat?
+     - 03.12.2026 cevap: Product Prices sayfasındaki ara ürün bölümünün Vacuum Residue fiyatı (KARAR_GUNLUGU "Aralık 0+31 v2 çalışması").
   3. Imports'taki gerçek ithalat ("High Sulphur Gasoil 0.1%", "Vacuum Gasoil") ile eksi ara ürün aynı ay gelirse ikisi aynı model import satırına düşer: hacim toplanır mı, tek fiyat hücresine hangi fiyat yazılır (ithal, ara ürün, iki hacimle ağırlıklı ortalama)?
 - **Fiyat kaynağı:** Bütün fiyatlar sabit değer, dosyada dış bağlantı yok. Budget Calc'tan mı kopyalanıyor? Budget Calc tanıtılırken bakılacak.
 - **Haftalık sürümle ilişki:** Planned olmayan actual + forecast sürümü (`STAR_LP_<Ay>_2026_<a>_<p>`) ile haftalık `STAR <Ay> 2026 a__p.xlsx` aynı dosya mı? Haftalık dosya gelince bakılacak.

@@ -158,6 +158,13 @@ STAR ekibiyle (A. Pınar, H. Aközek, B. Kahvecioğlu). Kaynak: toplantının Co
 - **Mevcut kuralla kapananlar:** Hacmi ve LP fiyatı olmayan kanal hesaplanmaz; hacim gelip fiyat gelmezse hata (H9; "Girdi kontrol kuralları"). Open Trades'teki başlıksız tablolar ile gizli hedge sayfalarındaki türler (VGO, crude, fuel oil roll) çalışılan aya düşen işlem taşımıyor; düşerse yeni kalem kuralıyla önce sorulur (H11, H12). Summary'deki "Ticari Risk'ten gelen hesaplama" tablosu bırakılan mutabakatın kalıntısıdır, çıktıya girmez (H13).
 - **Dosyadan doğrulananlar:** Hedge Plan'ın çalışılan ay sütununu besleyen girdiler tam: Open Trades, LP, Budget Calc, Crack Margin Effect (o da Daily Prices'tan) ve satış hacmi (H15). Financial Results güncel Hedge Plan'la tutarlı; bize verilen Planned model dosyası ise daha eski bir kayıt (bkz. Açık konular).
 
+### Aralık 0+31 v2 çalışması (03.12.2026)
+Karar veren: Burak. Aralık 2026 0+31 v2 girdileriyle ilk EBITDA denemesi yapılırken sohbette verilen cevaplar.
+- **Aylık model şimdilik girdi:** Aylık 10+2 modeli ve aylık Results şu an için girdi sayılır. Haftalık çalışmada ham dosyası gelmeyen sabit giderler (opex, personel, G&A, S&D ve benzeri) çalışılan ayın sütunundan alınır. Kalıcı çözüm açık (bkz. Açık konular "Aylık Results'tan ne alınacağı").
+- **Açılış stoğu:** Aralık 0+31 v2'de verilen `3_Stoklar_2026` dosyasıyla (Ekim sonu dolu, Kasım boş) ilerlenir. Inventory Effect dosyasının Aralık stok miktarları bu dosyanın Ekim sonu miktarlarıyla tutuyor.
+- **Negatif Vacuum Residue'nun fiyatı (Tur 1 C2, alt soru 2):** Eksi gelen Vacuum Residue'nun fiyatı haftalık dosyanın Product Prices sayfasındaki ara ürün bölümünden (Vacuum Residue satırı) alınır. Aynı kuralın eksi gelen VGO ve HSGO için geçerli olup olmadığı ve gerçek ithalatla aynı aya düşme durumu (alt soru 1 ve 3) açık.
+- **Arom. Heavy Naphtha (Petkim) fiyatı:** Haftalık dosyada hacim var, fiyat hücresi boştu (hata). Bu koşu için fiyatı kullanıcı sohbette elle verdi; fiyatın hangi dosyadan gelmesi gerektiği açık.
+
 ## Açık konular
 
 - **Birleşme (20.11.2026):** Bu kol `star-weekly` ile birleşecek; biçimi o gün kararlaştırılır.
@@ -167,6 +174,7 @@ STAR ekibiyle (A. Pınar, H. Aközek, B. Kahvecioğlu). Kaynak: toplantının Co
   - kısmen kapandı: 20.11.2026 – aylık model ve aylık Results girdidir; Planned model ve Planned Results verilmez. Açık kalan: aylık Results'tan ne alınacağı (aşağıda).
 - **Mevcut kanıtla çözülen 13 maddenin toplu onayı (eski D-05, 20.11.2026):** Maddelerin ayrıntısı eski "Proje bilgi karşılaştırması" sohbetinde ve devir paketinde olmayan `PROJECT_KNOWLEDGE_EXPORT_Akin_Weekly_Star.md` dosyasında. Dosya gelince ele alınacak.
 - **Aylık Results'tan ne alınacağı (20.11.2026):** Aylık Financial Results girdi sayılıyor; içinden hangi değerlerin alınacağı belli değil. İlk Planned karşılaştırmasından sonra ele alınır.
+  - 03.12.2026 ek: şimdilik sabit giderler aylık modelin çalışılan ay sütunundan alınır (bkz. "Aralık 0+31 v2 çalışması"); ham dosyalardan kurulup kurulmayacağı açık.
 - **Sıfıra yakın kalem ve mutlak eşik (20.11.2026):** "Sıfıra yakın" tanımı ve mutlak eşik ilk Planned karşılaştırmasında önerilir ve kullanıcıya sorulur.
 - **CAPEX sapması (20.11.2026):** `star-weekly`'ye göre sapma okuma yönteminde değil, hangi Capex Input sürümünün ve düzeltmesinin kullanıldığında; 9+3 aylık model 6+6 Capex Input'a bağlı. Bu kolun girdi listesine göre Planned model `Capex Input_9+3` dosyasını okuyor (C6; hücre teyit edilmedi). Aşama 3'e ait; açık.
 - **Open Trades (20.11.2026):** `star-weekly`'ye göre ayrı bir dosya (`STAR Open Trades_<ggaayy>`); motor hedge crack ve çeyrek hacmini buradan okuyor. Hedge Plan'daki tarihli işlem sayfalarının bu dosyanın kopyası olup olmadığı hücre bazında teyit edilmedi. Girdi listesine "dosya bekleniyor" durumuyla eklendi (A19); dosya gelince tanıtılır.
@@ -174,6 +182,7 @@ STAR ekibiyle (A. Pınar, H. Aközek, B. Kahvecioğlu). Kaynak: toplantının Co
 - **Tur 1 panelinde açık kalanlar (23.11.2026):** Birimler (B1), negatif ara ürünün fiyatı (C2), forecast crack'in kaynağı (A3) ve Hedge Plan soruları (E1–E11). Panelin 2. oturumunda STAR ekibiyle.
   - yerine geçer: 25.11.2026 – 2. oturumdan sonra açık kalanlar: negatif ara ürünün fiyatı (C2, üç alt soru; LP kartı) ve forecast crack'in kaynağı (A3b; Hedge Plan kartı).
   - yerine geçer: 01.12.2026 – A3b kapandı (bkz. "Hedge Plan oturumu"); açık kalan yalnız negatif ara ürünün fiyatı (C2).
+  - 03.12.2026 ek: C2 alt soru 2 (eksi Vacuum Residue'nun fiyatı) kapandı (bkz. "Aralık 0+31 v2 çalışması"); alt soru 1 ve 3 açık.
 - **Ara dönem örneği (23.11.2026):** Kullanıcı September 11+19 dosyasını gönderecek (Product Prices sayfası). Ara dönemde fiyat, crack ve Brent ağırlıklandırması onunla doğrulanır (haftalık girdi kartı).
 - **Manuel etkilerin verisi (25.11.2026, E11):** Financial Results'a elle eklenen etkilerin (ör. Upside/Downside Excel'i) bu kola hangi biçimde verileceği konuşulacak. Kullanıcı, Upside/Downside'ın modele eklenmesinin değerlendirilmesini istedi; değerlendirme sunulacak.
 - **Hedge Plan çıktısının biçimi (25.11.2026, E9):** Summary dahil ne gösterileceği, önceki versiyonla kıyasın yeri; `star-weekly`'deki hedge plan sayfasıyla birlikte karar verilecek.
