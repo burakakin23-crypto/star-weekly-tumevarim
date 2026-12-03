@@ -38,6 +38,7 @@ Yürürlükteki kurallar ve açık konular. Eski kural silinmez; değiştiğinde
 - Tur 1 paneli (LP model, Hedge Plan; 35 soru): https://claude.ai/artifact/7xovmnq3pPtxe7dxbB8Wm5
 - Tur 2 sırası: Budget Calc → Crack Margin Effect → Gas Power Prices → 3_Stoklar → Inventory Effect.
 - Hedge Plan oturumu paneli: https://claude.ai/artifact/SRFH7bvsj9C1Zi67CSHXGe (ilk hali 24 soru; 01.12.2026 oturumundan sonra kapananlar çıkarıldı, yeni sorular eklendi).
+  - 03.12.2026: aynı panele T bölümü eklendi (henüz tanıtılmayan girdiler, 11 soru: T1–T11).
 
 ### Kapsam (20.11.2026)
 - Şu an Planned (0+30) girdileri tanıtılıyor.
@@ -184,6 +185,7 @@ Karar veren: Burak. Tasarımın "nasıl"ı `skills/star-dashboard-tasarimi/SKILL
 - **Production girdi paketinde ana model ve Results olacak mı (eski D-02, 20.11.2026):** Seçenekler: aylık model ayda bir girdi olarak gelir · yalnız girdiler gelir · geçiş (şimdilik aylık model, nihai hedef yalnız girdiler). Bu kolun girdi listesini belirler.
   - kısmen kapandı: 20.11.2026 – aylık model ve aylık Results girdidir; Planned model ve Planned Results verilmez. Açık kalan: aylık Results'tan ne alınacağı (aşağıda).
 - **Mevcut kanıtla çözülen 13 maddenin toplu onayı (eski D-05, 20.11.2026):** Maddelerin ayrıntısı eski "Proje bilgi karşılaştırması" sohbetinde ve devir paketinde olmayan `PROJECT_KNOWLEDGE_EXPORT_Akin_Weekly_Star.md` dosyasında. Dosya gelince ele alınacak.
+- **Tanıtılmayan girdiler (03.12.2026):** Aralık 0+31 v2 testinde kullanılan ya da gereken ama tanıtılmamış girdiler `GIRDI_LISTESI.md` F bölümünde listelendi. Tanıtılıp tanıtılmayacakları ve sıra soru panelinin T bölümünde (T1–T11) soruldu. Testteki geçici varsayımlar karar değildir; cevap gelene kadar hiçbiri kurala işlenmez.
 - **Aylık Results'tan ne alınacağı (20.11.2026):** Aylık Financial Results girdi sayılıyor; içinden hangi değerlerin alınacağı belli değil. İlk Planned karşılaştırmasından sonra ele alınır.
   - 03.12.2026 ek: şimdilik sabit giderler aylık modelin çalışılan ay sütunundan alınır (bkz. "Aralık 0+31 v2 çalışması"); ham dosyalardan kurulup kurulmayacağı açık.
 - **Sıfıra yakın kalem ve mutlak eşik (20.11.2026):** "Sıfıra yakın" tanımı ve mutlak eşik ilk Planned karşılaştırmasında önerilir ve kullanıcıya sorulur.

@@ -93,3 +93,47 @@ Tanıtılırken ayrıca sorulacak.
 - Crack Margin Effect: 2025 Temmuz Results'tan ürün başına katsayı, Ağustos Daily Prices, eski crude analiz dosyaları.
 - Inventory Effect: 6+6 ULSD Hedge Plan ve Eylül Daily Prices.
 - Budget Calc: hacimleri Planned modelden değil 10+2 aylık modelden okuyor.
+
+## F. Aralık 2026 0+31 v2 testinde görülen, henüz tanıtılmamış girdiler (03.12.2026)
+
+Aralık 0+31 v2 girdileriyle geçici bir test yapıldı ve sonuç manuel ekibin Financial Results'ıyla karşılaştırıldı. Aşağıdakiler testte kullanıldı ya da gerekti ama tanıtılmadı; testte geçici varsayımla geçildi, hiçbiri karar değildir. Tanıtım sırası ve yöntemi soru panelinin T bölümünde soruldu (KARAR_GUNLUGU "Açık konular"). Yukarıdaki bölümler Kasım Planned listesidir; karşılığı olan satırlar parantezde gösterildi.
+
+**F1. Dosyası gelen, kartı olmayan ya da kartı teyitsiz**
+
+| # | Dosya | Testte ne için gerekti | Durum |
+|---|---|---|---|
+| F1.1 | `STAR <Ay> 2026 a__p` (haftalık dosya) | Hacimler, fiyatlar, crack'ler, dönüşüm faktörleri | 🔍 kartı var, teyitsiz |
+| F1.2 | `3_Stoklar_2026` – Ekim sonu (A6) | Açılış stoğu miktarı ve birim maliyeti | 🔍 |
+| F1.3 | `Inventory Effect Calculation_… 0 31 v2` (B2) | Stok etkisi; testte dosyadan olduğu gibi alındı | 🔍 yöntem tanıtılmadı |
+| F1.4 | `PETKİM&STAR Gas Power Prices_10_2` (A5) | Doğalgaz ve elektrik birim fiyatı | 🔍 |
+| F1.5 | `2026 Budget Calc_16.10.2026` (A3) | CIF-FOB farkı, dönüşüm faktörü (Hedge Plan üzerinden) | 🔍 kartı devirden |
+| F1.6 | `STAR Open Trades_<ggaayy>` (A19) | Hedge işlemleri | 🔍 |
+| F1.7 | `Coupon Sales 2026_rev7` (A9) | Kupon satışı | 🔍 |
+| F1.8 | `Daily Prices and Ratios` (A8) | Testte kullanılmadı | 🔍 |
+| F1.9 | `<Ay> 2026_a+p Crude Analysis_<tarih>` | Landing diferansiyeli (sunum); listede yoktu, girdi mi çıktı mı belli değil | 🔍 yeni |
+| F1.10 | Aylık 10+2 model ve aylık Results (D2) | Sabit giderler ve model dışı küçük kalemler; şimdilik girdi (KARAR_GUNLUGU "Aralık 0+31 v2 çalışması") | 🔍 |
+
+**F2. Dosyası hiç gelmeyen** (testte aylık modelden alındı)
+
+| # | Dosya | Karşılığı |
+|---|---|---|
+| F2.1 | `Opex Calculation 2026B` | A12 |
+| F2.2 | `STAR 2026 Utility` | A11 |
+| F2.3 | `Üretime Giden Kimyasallar_2026B` | A10 |
+| F2.4 | `2026B_Personnel CC Chargeback_COGS GA SD Breakdown` | A15 |
+| F2.5 | `10 2 Upside Downside Effects 2026` | A16 |
+| F2.6 | `TFS_Rolling Forecast_10+2_2026` | A17 |
+| F2.7 | `STAR Ticari Ürün` | A18 |
+| F2.8 | `2026 Budget - Economic Assumptions - as of 09.11.2026 - 10 2` | A13 |
+| F2.9 | `Prices Demands (Budget-2026)_10 2` | yeni |
+| F2.10 | `Petkim 10 2 Forecast 2026 Budget_Model` | A14 |
+| F2.11 | `STAR EBITDA Performance Presentation_…` (Crack Margin Effect) | B1; testte çalışılan ay için gerekmedi |
+
+**F3. Dosyası olmayan, tanıtılması gereken bilgiler**
+
+| # | Bilgi | Nerede görüldü |
+|---|---|---|
+| F3.1 | Results'a elle girilen düzeltmeler ("HR Cost" açıklamalı COGS düzeltmesi; başka elle sabitler) | Aralık 0+31 v2 Financial Results, PL sayfası, model harici etkiler dökümü |
+| F3.2 | Stok etkisinin yöntemi (modelin stok düzeltmesi ve dosyadaki fark satırı) | Planned model `M-Inv`; Inventory Effect dosyası |
+| F3.3 | Açılış stoğu olan ham petrollerde ağırlıklı ortalama maliyet | Planned model; yalnız bu kalemlerde manuel sonuçtan ayrılındı |
+| F3.4 | Operational Availability katsayısının kaynağı | Model `M_I` satır 31; haftalık dosyada yok |
