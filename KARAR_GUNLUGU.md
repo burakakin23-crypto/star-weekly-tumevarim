@@ -166,6 +166,14 @@ Karar veren: Burak. Aralık 2026 0+31 v2 girdileriyle ilk EBITDA denemesi yapıl
 - **Negatif Vacuum Residue'nun fiyatı (Tur 1 C2, alt soru 2):** Eksi gelen Vacuum Residue'nun fiyatı haftalık dosyanın Product Prices sayfasındaki ara ürün bölümünden (Vacuum Residue satırı) alınır. Aynı kuralın eksi gelen VGO ve HSGO için geçerli olup olmadığı ve gerçek ithalatla aynı aya düşme durumu (alt soru 1 ve 3) açık.
 - **Arom. Heavy Naphtha (Petkim) fiyatı:** Haftalık dosyada hacim var, fiyat hücresi boştu (hata). Bu koşu için fiyatı kullanıcı sohbette elle verdi; fiyatın hangi dosyadan gelmesi gerektiği açık.
 
+### Dashboard kararları (03.12.2026)
+Karar veren: Burak. Tasarımın "nasıl"ı `skills/star-dashboard-tasarimi/SKILL.md`'de.
+- **İki dashboard:** Yönetim için özet ve ekip için ayrıntılı iki ayrı dashboard olur. Yönetim dashboard'u yönetim sunumunun STAR bölümünü izler. Ekip dashboard'unun içeriğini Claude tasarlar ve önerir; taslak kullanıcıya gösterilir.
+- **Mevcut model ve önerilen model:** Dashboard'da sonuç iki hesapla seçilebilir verilir: mevcut modelin yöntemiyle ve Claude'un önerdiği yöntemle. Mevcut modelde hata olabilir ve düzeltilmiyor olabilir; Claude her seferinde bir öneri sunar ve iki hesap arasındaki her farkı gerekçesiyle gösterir. Önerilen hesap mevcut modelin yerine geçmez; ikisi yan yana durur.
+- **Dil:** Türkçe ve İngilizce seçilebilir.
+- **Renk yönü:** Sunumdaki kural kullanılır: renk EBITDA'ya etkiye göre verilir. Gelir ve marjda artış yeşil, azalış kırmızı; gider ve maliyette artış kırmızı, azalış yeşil; değişim yoksa gri.
+- **Karşılaştırma:** Haftalık EBITDA bütçeyle ve önceki haftayla karşılaştırılır; aylık (n+m) forecast'le karşılaştırılmaz. Kullanıcı karşılaştırma için önceki haftanın modelini, Results'ını ve sunumunu verecek.
+
 ## Açık konular
 
 - **Birleşme (20.11.2026):** Bu kol `star-weekly` ile birleşecek; biçimi o gün kararlaştırılır.
@@ -204,7 +212,8 @@ Karar veren: Burak. Aralık 2026 0+31 v2 girdileriyle ilk EBITDA denemesi yapıl
 - **Operational Availability ve hedge miktarı (01.12.2026):** Hedge dosyası hedge'li miktarı plan hacmine dağıtıyor; model satış hacmini Operational Availability katsayısıyla düşürüp ağırlıklı fiyatı bu hacme uyguluyor. Modelde hedge'li miktar katsayı kadar eksik kalıyor; crack hedge etkisi hedge dosyasındaki toplamdan o oranda küçük. Toplantıda konuşulan fark bununla açıklanıyor. H. Aközek ayrıca test edecek; hangisinin doğru olduğu sorulacak.
 - **Crack revizyonunun girdisi (01.12.2026):** Yönetim yorumu geldiğinde yeni crack'in hangi biçimde verileceği (ürün bazında değer, güncellenmiş Crack Margin Effect ya da Daily Prices'tan hesap) sorulacak.
 - **Summary'deki roll notu (01.12.2026):** Hedge Plan Summary'sinde "roll işlemleri çift sayım olmaması için alınmayabilir; Brent fiyatlarında bu etki zaten olabilir" anlamında bir not duruyor. Geçerli olup olmadığı sorulacak ("Birleşmede aktarılacaklar"daki hedge roll çift sayımı sorusuyla aynı konu).
-- **İki dashboard (01.12.2026):** Ekip için ayrıntılı, yönetim için özet iki ayrı dashboard önerildi; içerik sonra belirlenecek.
+- **Ekip dashboard'unun içeriği (01.12.2026):** İki ayrı dashboard kararlaştırıldı (bkz. "Dashboard kararları"); ekip dashboard'unun içeriğini Claude önerecek, kullanıcı onaylayacak.
+- **Önerilen modelin kapsamı (03.12.2026):** Önerilen hesabın mevcut modelden hangi noktalarda ayrılacağı her nokta için kullanıcıya gösterilip onaylanır; `star-weekly` kolunun "bilinçli sapmalar"ıyla ilişkisi iletilecek.
 - **Stok hesaplaması (01.12.2026):** Hedge kadar ayrıntılı ele alınacak sonraki oturum konusu.
 - **Birleşmede aktarılacaklar (20.11.2026):** Yöntem/model/forecast mantığına ait olup bu kola ait olmayan bilgiler burada listelenir.
   - *Kaynak: Akın-Weekly Star devir paketi (20.11.2026; kayıtların son hali 11.11.2026). Ayrıntı pakette; buraya yalnız başlık yazıldı.*

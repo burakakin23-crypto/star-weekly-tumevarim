@@ -5,7 +5,7 @@ description: STAR Weekly tümevarım kolunda STAR dashboard'u tasarlanırken, ku
 
 # STAR – Dashboard tasarımı
 
-Bu skill dashboard'un **nasıl** tasarlanıp kurulacağını tutar; hem iş sırası hem tasarımcı bakışıdır. Dayandığı kurallar: `CLAUDE.md` "İlkeler", "Çalışma düzeni"; `KARAR_GUNLUGU` "Nihai çıktı: yönetim sunumu", "Tur 1 panel cevapları – 2. oturum" (çıktıda iki katman), "Hedge Plan oturumu" (crack hedge etkisinin gösterimi), "Girdi kontrol kuralları" (izlenebilirlik), "Amaç ve yön – netleştirme" (tolerans), "Açık konular" (iki dashboard). Skill kural koymaz; kapsamı ya da kararı değiştiren her şey kullanıcıya sorulur.
+Bu skill dashboard'un **nasıl** tasarlanıp kurulacağını tutar; hem iş sırası hem tasarımcı bakışıdır. Dayandığı kurallar: `CLAUDE.md` "İlkeler", "Çalışma düzeni"; `KARAR_GUNLUGU` "Nihai çıktı: yönetim sunumu", "Tur 1 panel cevapları – 2. oturum" (çıktıda iki katman), "Hedge Plan oturumu" (crack hedge etkisinin gösterimi), "Girdi kontrol kuralları" (izlenebilirlik), "Amaç ve yön – netleştirme" (tolerans), "Dashboard kararları". Skill kural koymaz; kapsamı ya da kararı değiştiren her şey kullanıcıya sorulur.
 
 **Temel soru.** Yönetici bu ekrana on saniye baktığında EBITDA'nın nerede olduğunu, neden orada olduğunu ve neye güvenemeyeceğini görüyor mu?
 
@@ -31,7 +31,9 @@ Dashboard üç rolün ortak işidir; her blok üçünden de geçer.
   3. **Ham petrol:** ham petrol sepeti (yerli / diğer / ara ürün grupları), tüketim, landing diferansiyeli.
   4. **Satış:** ürün bazında satış miktarı, FOB crack margin'ler.
 - Sunumda olmayan ama kararla gelen bloklar: model çıktısı ile manuel düzeltmelerin ayrı gösterimi (iki katman); toplam hedge etkisinin crack hedge ve stok hedge'i olarak ayrı gösterimi.
-- Ekip için ayrıntılı ve yönetim için özet iki ayrı dashboard önerisi açık konudur; içerik kararı verilmeden ikisi ayrı tasarlanmaz, sorulur.
+- İki dashboard vardır: yönetim (özet; sunumun STAR bölümünü izler) ve ekip (ayrıntılı; içeriğini Claude önerir, kullanıcı onaylar). Ekip dashboard'u yönetimdeki her rakamın kırılımını, kaynağını ve girdi kontrol uyarılarını taşır.
+- Sonuç iki hesapla seçilebilir verilir: mevcut modelin yöntemi ve önerilen yöntem. Seçici ekranın başındadır; hangi hesabın açık olduğu her zaman görünür. İki hesap arasındaki her fark ayrı bir satırda gerekçesiyle listelenir.
+- Karşılaştırma bütçe ve önceki haftadır; aylık forecast'le karşılaştırma yapılmaz.
 
 ## Tasarım ilkeleri
 
@@ -58,7 +60,7 @@ Dashboard üç rolün ortak işidir; her blok üçünden de geçer.
 
 **Renk**
 - Renk süs değil, anlamdır: nötr taban, tek vurgu rengi, olumlu/olumsuz için iki işaret rengi. Aynı renk her yerde aynı anlamı taşır.
-- Gider kalemlerinde hangi yönün "iyi" sayılacağı (renk yönü) kullanıcıya sorulur; kendiliğinden seçilmez.
+- Renk yönü EBITDA'ya etkiye göredir (sunumdaki kural): gelir ve marjda artış yeşil, azalış kırmızı; gider ve maliyette artış kırmızı, azalış yeşil; değişim yoksa gri.
 - Yalnız renge güvenilmez: işaret (+/−, ok, parantez) her zaman yanındadır.
 
 **Güven ve izlenebilirlik**
@@ -69,7 +71,7 @@ Dashboard üç rolün ortak işidir; her blok üçünden de geçer.
 
 **Dil ve birim**
 - Sunumdaki terimler ve birimler kullanılır (mUSD, USD/bbl, k ton); iç kod ve hücre adı ana ekranda yer almaz.
-- Dil kararı (Türkçe / İngilizce) kullanıcıya sorulur.
+- Dil Türkçe ve İngilizce seçilebilir; iki dilde de aynı terim sözlüğü kullanılır, İngilizce terimler sunumdaki gibidir.
 
 ## Adımlar
 
@@ -98,7 +100,8 @@ Dashboard üç rolün ortak işidir; her blok üçünden de geçer.
 ## Yapma
 
 - Sunum dosyasındaki ya da Planned Results'taki rakamı dashboard'a kopyalama; rakam girdilerden gelir.
-- Açık konuyu (iki dashboard, renk yönü, gösterilecek aylar, dil) tasarım tercihiyle kapatma.
+- Açık konuyu (ekip dashboard'unun içeriği, önerilen modelin kapsamı, gösterilecek aylar) tasarım tercihiyle kapatma.
+- Önerilen hesabı mevcut modelin yerine koyma; ikisi yan yana durur.
 - Güzel görünsün diye kalem birleştirme, eksik rakamı tahminle doldurma ya da uyarıyı gizleme.
 - Yöntem ve model mantığını bu skill'e yazma (`CLAUDE.md` "Çalışma düzeni" – Kapsam).
 - Skill'e finansal rakam ya da dosya içeriği yazma.
