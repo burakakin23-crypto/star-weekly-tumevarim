@@ -83,6 +83,7 @@ Karar veren: Akın. `star-weekly`'deki düzenle aynı yapı (orada M-31); içeri
 - **Öğrenme:** her skill'de Öğrenilenler bölümü vardır (tarih / ne görüldü / bundan sonra ne yapılır). Claude gerek gördüğünde yeni skill ekleyebilir ve Öğrenilenler'e kendiliğinden yazabilir; oturum sonunda ne eklediğini söyler.
 - **Sınır:** kendiliğinden yazma yalnız Öğrenilenler ve yeni skill için geçerlidir; kart ve günlük için "önce göster" kuralı sürer. Skill yalnız "nasıl yapılır"ı öğrenir: kural, eşik, kapsam ya da karar değiştiren şey kullanıcıya sorulur ve bu günlüğe işlenir. Açık konu skill'de varsayımla kapatılmaz. Skill'e finansal rakam ve dosya içeriği yazılmaz.
 - **Tek ev:** aynı adım iki skill'de anlatılmaz; biri diğerine işaret eder.
+- 03.12.2026 ek (Burak): `star-dashboard-tasarimi` iş skill'i eklendi; tasarımcı, sunumcu ve CFO gözünü birlikte tutar, kullanıcının geri bildirimiyle öğrenir. EBITDA dashboard üzerinden değerlendirilecek; kapsam yalnız STAR (Petkim ayrı proje). Paylaşılan `Weekly Management Meeting Finance_Nov 0+30` sunumu yalnız görsel örnektir, rakam kaynağı değildir.
 
 ### Devir 1 – Akın-Weekly Star (20.11.2026)
 - Eski projenin `ortak-forecast-metodolojisi` skill'i (güven etiketleri, onay panosu, ayrı kural/varsayım/istisna günlükleri; PETKİM ile ortak) bu kola alınmaz. Bu reponun yapısı geçerlidir.

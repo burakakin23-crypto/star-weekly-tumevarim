@@ -10,6 +10,7 @@ Skill, bir işin **sırasını** ya da bir **bakış açısını** tutan dosyad�
 | Model, Results ve girdilerin dış bağlantılarından girdi listesi çıkarılır; durumlar güncellenir | `star-girdi-listesi/SKILL.md` | Hiçbir girdi atlanmasın; karşılaştırma modelin fiilen bağlı olduğu sürümlerle yapılsın |
 | Bir turun ya da bir kararın soruları panelde toplanır; cevaplar panelden okunur | `star-soru-paneli/SKILL.md` | Açık konular varsayımla değil, kullanıcının ve STAR ekibinin cevabıyla kapansın |
 | Karar verildi ya da değişti; günlüğe işlenir; `star-weekly` koluyla eşlenir | `star-karar-isleme/SKILL.md` | İki kolun kaydı aynı anlamda kalsın |
+| STAR dashboard'u tasarlanır, kurulur ya da gözden geçirilir (düzen, KPI kartı, tablo, grafik, renk, anlatım) | `star-dashboard-tasarimi/SKILL.md` | EBITDA yönetimin tanıdığı düzende, kaynağı ve güveniyle birlikte görülsün |
 
 ## Roller (bakış açıları)
 
@@ -27,7 +28,7 @@ Rol skill'i bir işin sırası değil, o işe **hangi gözle bakılacağıdır**
 | CFO | `star-rol-cfo/SKILL.md` | Önceliklendirme; yeni iş açılırken; bulgunun karara etkisi | İşin amaca ve karara bağlanması |
 | Sunumcu | `star-rol-sunumcu/SKILL.md` | Soru paneli, özet ve STAR ekibine giden soru metni | Sorunun ilk okuyuşta anlaşılıp cevaplanması |
 
-**İş → rol eşlemesi.** Girdi tanıtma: Excel model denetçisi ve analist; dosyaya göre rafineri uzmanı ya da hedge uzmanı; rol doğrularken muhasebeci ve finansçı; kart yazılmadan önce denetçi. Girdi listesi: Excel model denetçisi, analist. Soru paneli: sunumcu, CFO. Karar işleme: denetçi; öncelik gerekiyorsa CFO.
+**İş → rol eşlemesi.** Girdi tanıtma: Excel model denetçisi ve analist; dosyaya göre rafineri uzmanı ya da hedge uzmanı; rol doğrularken muhasebeci ve finansçı; kart yazılmadan önce denetçi. Girdi listesi: Excel model denetçisi, analist. Soru paneli: sunumcu, CFO. Karar işleme: denetçi; öncelik gerekiyorsa CFO. Dashboard tasarımı: CFO, sunumcu; rakam kontrolünde denetçi.
 
 ## Bekleyenler
 
