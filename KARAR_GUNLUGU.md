@@ -39,6 +39,7 @@ Yürürlükteki kurallar ve açık konular. Eski kural silinmez; değiştiğinde
 - Tur 2 sırası: Budget Calc → Crack Margin Effect → Gas Power Prices → 3_Stoklar → Inventory Effect.
 - Hedge Plan oturumu paneli: https://claude.ai/artifact/SRFH7bvsj9C1Zi67CSHXGe (ilk hali 24 soru; 01.12.2026 oturumundan sonra kapananlar çıkarıldı, yeni sorular eklendi).
   - 03.12.2026: aynı panele T bölümü eklendi (henüz tanıtılmayan girdiler, 11 soru: T1–T11).
+  - 03.12.2026: sohbette cevaplanan C2b ve H20 panelde "Cevaplananlar" listesine alındı; H20'nin açık kalan kısmı (eş buy ayağının bulunması) H20b olarak soruldu. Panelde 26 soru cevap bekliyor.
 
 ### Kapsam (20.11.2026)
 - Şu an Planned (0+30) girdileri tanıtılıyor.
