@@ -67,7 +67,7 @@
 - **Crack revizyonunun girdisi (STAR):** Yönetim yorumu geldiğinde yeni crack hangi biçimde verilecek: ürün bazında değer, güncellenmiş Crack Margin Effect ya da Daily Prices'tan hesap?
 - **Operational Availability ve hedge miktarı (STAR):** Hedge'li miktar sözleşme miktarı olarak tam mı uygulanmalı, yoksa modeldeki haliyle katsayı kadar eksik kalması kabul mü? H. Aközek test edecek.
 - **Summary'deki roll notu (STAR):** Not geçerli mi; roll işlemleri alınmaya devam mı?
-- **İşlem çiftinin eşleştirilmesi (STAR):** Sell ayağı çalışılan aya düşen işlemin buy ayağı aynı işlem tarihi, karşı taraf ve miktarla mı bulunur; tek ayaklı sell işlemi de alınır mı?
+- **Eş buy ayağının bulunması (STAR):** Sell ayağı çalışılan aya düşen işlemin buy ayağı aynı işlem tarihi, karşı taraf ve miktarla mı bulunur? (Çiftin alınıp alınmayacağı sorusu 03.12.2026'da kapandı: KARAR_GUNLUGU "Hedge Plan oturumu" – H10.)
 - **Planned model dosyasının kaydı:** Karşılaştırma Financial Results'a göre mi yapılacak; modelin son kaydı gönderilecek mi?
 - **Hedge Plan çıktısının biçimi:** Toplam hedge etkisi crack ve stok hedge'i olarak ayrı gösterilecek (01.12.2026). Açık kalan: hangi aylar gösterilecek (panel H14), önceki versiyonla kıyas, LP fiyatlı ve güncel crack'li sonucun yan yana verilmesi. `star-weekly` kolundaki hedge plan sayfasıyla birlikte karar verilecek.
 
