@@ -173,6 +173,7 @@ Karar veren: Burak. Aralık 2026 0+31 v2 girdileriyle ilk EBITDA denemesi yapıl
 ### Dashboard kararları (03.12.2026)
 Karar veren: Burak. Tasarımın "nasıl"ı `skills/star-dashboard-tasarimi/SKILL.md`'de.
 - **İki dashboard:** Yönetim için özet ve ekip için ayrıntılı iki ayrı dashboard olur. Yönetim dashboard'u yönetim sunumunun STAR bölümünü izler. Ekip dashboard'unun içeriğini Claude tasarlar ve önerir; taslak kullanıcıya gösterilir.
+  - yerine geçer: 04.12.2026 (Akın) – tek sayfa, iki görünüm (yönetim ve ekip); bkz. "Gece denetimi panel cevapları".
 - **Mevcut model ve önerilen model:** Dashboard'da sonuç iki hesapla seçilebilir verilir: mevcut modelin yöntemiyle ve Claude'un önerdiği yöntemle. Mevcut modelde hata olabilir ve düzeltilmiyor olabilir; Claude her seferinde bir öneri sunar ve iki hesap arasındaki her farkı gerekçesiyle gösterir. Önerilen hesap mevcut modelin yerine geçmez; ikisi yan yana durur.
 - **Dil:** Türkçe ve İngilizce seçilebilir.
 - **Renk yönü:** Sunumdaki kural kullanılır: renk EBITDA'ya etkiye göre verilir. Gelir ve marjda artış yeşil, azalış kırmızı; gider ve maliyette artış kırmızı, azalış yeşil; değişim yoksa gri.
@@ -181,14 +182,36 @@ Karar veren: Burak. Tasarımın "nasıl"ı `skills/star-dashboard-tasarimi/SKILL
 ### Çalışma sınırı (03.12.2026)
 Karar veren: Akın.
 - **Yalnız tümevarım reposu:** Bu projede yalnız tümevarım reposu kullanılır; koşu, sonuç ya da dashboard için `star-weekly` motoru çalıştırılmaz.
+  - 04.12.2026 ek: koşu, sonuç ve dashboard bu projenin görevi değildir, Star-weekly'de yürütülür; ortak karar ve soru kayıtları için Star-weekly reposu kullanılır (bkz. "Görev ayrımı ve ortak kayıt").
 - **Önce uyarı:** Tanıtılmış girdilerle bir sonuca ulaşılamıyorsa Claude hesaplamadan önce uyarır: hangi parça tanıtılmış girdiden, hangisi geçici varsayımdan geliyor, hangisi eksik. Ajan ve koşu kodu henüz kurulmadı; yapı tam olmayabilir.
 - **Dashboard'un aktarımı:** Bu projede kurulan dashboard diğer projeye aktarılacak; biçimi birleşmede kararlaştırılır (bkz. "Birleşmede aktarılacaklar").
+  - yerine geçer: 04.12.2026 – dashboard bu projede kurulmaz, Star-weekly'de yürütülür; bu kolun dashboard kararları ve tasarım kuralları oraya öneri olarak aktarılır (bkz. "Görev ayrımı ve ortak kayıt").
+
+### Gece denetimi panel cevapları (04.12.2026)
+Karar veren: Akın. Cevaplar panel kaydından okundu (https://claude.ai/artifact/JkFGweMphKzu8kyqD1od9n, kayıt `cevaplar`); metin 04.12.2026 08:13'te sohbete gönderildi, 08:41'de onaylandı. Otuz yedi sorudan yirmi beşi cevaplandı; cevaplanmayanlar açıktır (bkz. Açık konular). Star-weekly'nin görev alanındaki cevaplar (SQ-03, 04, 05, 07–14, 17, 18) buraya yazılmaz; ortak kayda girer (bkz. "Görev ayrımı ve ortak kayıt").
+- **Karar kanalı (SQ-01):** Sorular panelde cevaplanır; cevap metni ilgili projenin sohbetine yapıştırılıp onaylandığında geçerli olur. Panel kaydı ve GitHub yorumu tek başına onay değildir.
+- **Ön adla imzalı kararlar (SQ-02):** Bu günlükte yalnız ön adla ("Karar veren: Burak", "(Burak)") imzalanan kararları Kahveci verdi.
+- **Repo görünürlüğü (SQ-06):** Bu repo gizli yapılır; ayarı kullanıcı değiştirir.
+- **Birleşik sistemin çalışma kuralları (SQ-15):** Hafif değişiklik yolu yalnız adı tek tek sayılmış belgelerde geçerlidir. Açık konuda geçici varsayım dört şartla izinlidir: yazılı, çıktıda uyarılı, açık konular listesinde ve süreli. STAR ekibiyle alınmış toplantı kararı ancak ilgili ekibin teyidiyle değişir. Ekiplere giden sorular Türkçedir; teknik not ayrıca tutulur. Bu kuralların bu repoda ne zaman başlayacağı açıktır (bkz. Açık konular); o güne kadar `CLAUDE.md` İlke 3 sürer.
+- **Dashboard (SQ-16):** Tek sayfa, iki görünüm (yönetim ve ekip). Dil seçilebilir. Karşılaştırma bütçe ve önceki hafta. Başlıktaki rakam iki hesapla seçilebilir. Bütçe sütunu bütçe sonuç dosyasından. Dashboard Star-weekly'nin görev alanındadır; bu cevaplar oraya aktarılır.
+- **Ay başlamadan hazırlanan versiyon (TQ-02):** Ayrı versiyondur; eksik gelen her girdi için kural yazılır. Kurallar tek tek sorulacak.
+- **Girdi teslim günü (TQ-06):** Salı.
+
+### Görev ayrımı ve ortak kayıt (04.12.2026)
+Karar veren: Akın (sohbet, 04.12.2026 08:41).
+- **Tek sistem:** İki ayrı sistem geliştirilmez. Star-weekly (tümden gelim) ana projedir ve ana koordinasyon merkezidir.
+- **Tümevarımın görevi:** Öğrenme, girdi tanıtımı, finansal metodoloji, STAR ekiplerine hazırlanacak sorular, eğitim içerikleri ve iyileştirme önerileri.
+- **Star-weekly'nin görevi:** Kontrol geliştirmeleri, kodlama, sistem mimarisi, ajanlar, skill'ler, haftalık koşular, dashboard'lar, yönetici raporu ve iki slaytlık sunum.
+- **Aktarım:** Tümevarım çalışmalarından elde edilen onaylı bilgiler seçici olarak Star-weekly'ye aktarılır.
+- **Mükerrer iş yok:** Aynı soru iki projede yeniden cevaplanmaz; iki ayrı yol haritası yönetilmez; aynı geliştirme iki kez yapılmaz. Her proje mevcut kararları kendi görev alanına göre değerlendirir.
+- **Ortak kayıt:** Ortak karar ve soru kayıtları oluşturulur; Star-weekly ana koordinasyon merkezidir.
+- **Bağımsız denetçi:** ChatGPT bağımsız denetçi olarak çalışmaya devam eder.
 
 ## Açık konular
 
 - **Birleşme (20.11.2026):** Bu kol `star-weekly` ile birleşecek; biçimi o gün kararlaştırılır.
   - yerine geçer: 20.11.2026 – birleşmenin yeri de biçimi de açık.
-- **Girdi teslim günü (20.11.2026):** Eski kayıtlar çelişiyor: "departmanlar salı gönderir" (eski K13), "cuma girdi, pazartesi sunum" (eski K08 ve hafıza), "cuma veri istenir, salı girdiler gelir" (eski karşılaştırma sohbeti, onaysız). İlk girdi dosyası tanıtılırken netleşecek.
+  - 04.12.2026 ek: görev ayrımı kararlaştırıldı; Star-weekly ana proje ve koordinasyon merkezi, onaylı bilgi seçici aktarılır (bkz. "Görev ayrımı ve ortak kayıt"). Açık kalan: ortak karar ve soru kaydının yeri ve biçimi.
 - **Production girdi paketinde ana model ve Results olacak mı (eski D-02, 20.11.2026):** Seçenekler: aylık model ayda bir girdi olarak gelir · yalnız girdiler gelir · geçiş (şimdilik aylık model, nihai hedef yalnız girdiler). Bu kolun girdi listesini belirler.
   - kısmen kapandı: 20.11.2026 – aylık model ve aylık Results girdidir; Planned model ve Planned Results verilmez. Açık kalan: aylık Results'tan ne alınacağı (aşağıda).
 - **Mevcut kanıtla çözülen 13 maddenin toplu onayı (eski D-05, 20.11.2026):** Maddelerin ayrıntısı eski "Proje bilgi karşılaştırması" sohbetinde ve devir paketinde olmayan `PROJECT_KNOWLEDGE_EXPORT_Akin_Weekly_Star.md` dosyasında. Dosya gelince ele alınacak.
@@ -224,8 +247,15 @@ Karar veren: Akın.
 - **Crack revizyonunun girdisi (01.12.2026):** Yönetim yorumu geldiğinde yeni crack'in hangi biçimde verileceği (ürün bazında değer, güncellenmiş Crack Margin Effect ya da Daily Prices'tan hesap) sorulacak.
 - **Summary'deki roll notu (01.12.2026):** Hedge Plan Summary'sinde "roll işlemleri çift sayım olmaması için alınmayabilir; Brent fiyatlarında bu etki zaten olabilir" anlamında bir not duruyor. Geçerli olup olmadığı sorulacak ("Birleşmede aktarılacaklar"daki hedge roll çift sayımı sorusuyla aynı konu).
 - **Ekip dashboard'unun içeriği (01.12.2026):** İki ayrı dashboard kararlaştırıldı (bkz. "Dashboard kararları"); ekip dashboard'unun içeriğini Claude önerecek, kullanıcı onaylayacak.
+  - 04.12.2026 ek: dashboard Star-weekly'nin görev alanına geçti; konu oraya aktarılacak.
 - **Önerilen modelin kapsamı (03.12.2026):** Önerilen hesabın mevcut modelden hangi noktalarda ayrılacağı her nokta için kullanıcıya gösterilip onaylanır; `star-weekly` kolunun "bilinçli sapmalar"ıyla ilişkisi iletilecek.
 - **Stok hesaplaması (01.12.2026):** Hedge kadar ayrıntılı ele alınacak sonraki oturum konusu.
+- **Ortak karar ve soru kaydı (04.12.2026):** Yeri ve biçimi Star-weekly'de belirlenecek. Belirlenince `CLAUDE.md` ("Bu proje bağımsızdır" cümlesi ve "Bilgi nerede durur" tablosu) ve bu günlük ona göre güncellenir; "Gece denetimi panel cevapları"ndaki ortak kararlar orada tutulur, burada tekrarlanmaz.
+- **Geçici varsayım kuralının başlangıcı (04.12.2026):** SQ-15'teki çalışma kurallarının bu repoda birleşmeyle mi, bugünden mi başlayacağı soruldu, cevaplanmadı.
+- **Hedge Plan paneli K6 (04.12.2026):** SQ-01 cevabının K6'yı ("kararlar sohbette mi, panelde mi kapanır") da kapatıp kapatmadığı soruldu, cevaplanmadı.
+- **Panel 2. tur (04.12.2026):** Yönetim kalemlerinin sonuç dosyasından alınması kalem kalem (TQ-03a–e) ve 20.11 "Amaç ve yön – netleştirme" kararlarının tek tek gözden geçirilmesi (TQ-05a–j) cevap bekliyor. Önemlilik tutarı (SQ-09b) Star-weekly'nin alanıdır.
+- **Capex kapsamı (04.12.2026, TQ-04):** Capex dosyasının haftalık çalışmanın kapsamında olup olmadığı Muhasebe'ye sorulacak (TQ-04b).
+- **STAR ekiplerine sorulacaklar (04.12.2026):** Panelin toplantı bölümü (TQ-11…TQ-22; TQ-07b hedge ekibi; TQ-04b Muhasebe) cevaplanmadı; gündeme alınıp alınmayacağı açık. Hedge Plan panelindeki açık sorularla tek listede birleştirilecek.
 - **Birleşmede aktarılacaklar (20.11.2026):** Yöntem/model/forecast mantığına ait olup bu kola ait olmayan bilgiler burada listelenir.
   - *Kaynak: Akın-Weekly Star devir paketi (20.11.2026; kayıtların son hali 11.11.2026). Ayrıntı pakette; buraya yalnız başlık yazıldı.*
   - **Engine hedefi:** Nihai hedefte yalnız girdiler verilir; ana model (.xlsb) ve Financial Results verilmez, aynı sonuç bağımsız engine ile üretilir. Öğrenme aşamasında model ve Results yalnız doğrulama referansıdır (eski K16; eski K05 "model gerçeğin kaynağı"nın yerine geçmiş). Production girdi paketinde modelin olup olmayacağı (D-02) cevapsız.
@@ -252,3 +282,4 @@ Karar veren: Akın.
   - **Fark analizinde sıra (01.12.2026):** Motor ile mevcut model arasında fark çıkarsa önce girdi sürümü, açılış stoğu ve tarih farkına bakılır (toplantıda anlatılan örnekte fark açılış stoğundan çıktı).
   - **Operational Availability ve hedge miktarı (01.12.2026):** bkz. Açık konular; sonuç motoru da ilgilendirir.
   - **Dashboard (03.12.2026):** Bu kolda kurulan dashboard (yönetim ve ekip ekranları; tasarım kuralları `skills/star-dashboard-tasarimi/SKILL.md`) diğer projeye aktarılacak.
+  - **Açılış stoğu (04.12.2026, TQ-01):** Önceki ay kapanmamışsa açılış, aradaki ayın son onaylı tahminiyle güncellenir. Aralık 0+31 v2'de son gerçekleşen stoğun doğrudan kullanılması yalnız o denemeye aitti (bkz. "Aralık 0+31 v2 çalışması").
