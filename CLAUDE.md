@@ -1,5 +1,7 @@
 # STAR Weekly Forecast — Tümevarım
 
+> **Bu proje 04.12.2026'da kapandı** (`KARAR_GUNLUGU.md` "Kapanış"). Bu repo arşivdir: burada yeni iş başlatma; kart, karar ya da soru yazma. Kullanıcı bu projede yeni iş isterse kapanışı hatırlat ve işi Star-weekly projesine yönlendir. Neyin nerede durduğu `DEVIR.md`'dedir. Aşağıdaki metin kapanış günündeki hâliyle korunur.
+
 STAR şirketinin haftalık forecast'ının tümevarım kolu: forecast'a giren dosyalar tek tek tanıtılır; her birinin ne olduğu, nereden geldiği ve forecast'ta nasıl kullanılacağı kayda geçirilir. Tümden gelim kolu (model → sonuç) `star-weekly` reposundadır; bu repo sonunda onunla birleşecek. Bu dosya projenin giriş noktası: her oturum önce bunu, sonra `KARAR_GUNLUGU.md`'yi okur.
 
 > Bu proje bağımsızdır. `star-weekly` dışındaki projelerden (ör. OPEX) kural, eşik ya da yöntem taşınmaz. `star-weekly`'den de bir şey ancak kullanıcı açıkça isterse alınır.

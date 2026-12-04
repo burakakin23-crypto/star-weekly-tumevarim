@@ -207,6 +207,14 @@ Karar veren: Akın (sohbet, 04.12.2026 08:41).
 - **Ortak kayıt:** Ortak karar ve soru kayıtları oluşturulur; Star-weekly ana koordinasyon merkezidir.
 - **Bağımsız denetçi:** ChatGPT bağımsız denetçi olarak çalışmaya devam eder.
 
+### Kapanış (04.12.2026)
+Karar veren: Akın (sohbet, 04.12.2026 12:45: "Tümevarım bugün kapanıyor; devri tamamla, zamanlanmış görevleri durdur."). Star-weekly kaydındaki karşılığı: M-83.
+- **Kapanış:** Tümevarım 04.12.2026'da kapanır. Bu repoda yeni iş başlatılmaz; kart, karar ve soru yazılmaz.
+- **Arşiv:** İçerik silinmez; aktarım bu repodan yapılır. İşin nerede ve nasıl süreceği Star-weekly kaydındadır.
+- **Devir:** Neyin nerede durduğu, teyit düzeyi, Star-weekly'deki karşılığı, açık konuların tekil eşlemesi ve panel bakım notu `DEVIR.md`'dedir.
+- **Zamanlanmış görevler:** Bu projenin oturumuna bağlı etkin görev yoktur (04.12.2026).
+- **Kullanıcıda kalan:** Reponun gizli yapılıp arşivlenmesi; karar panelinin ikinci turu.
+
 ## Açık konular
 
 - **Birleşme (20.11.2026):** Bu kol `star-weekly` ile birleşecek; biçimi o gün kararlaştırılır.
